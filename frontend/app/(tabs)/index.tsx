@@ -17,7 +17,7 @@ import { useAppStore } from '../../store/appStore';
 import { CATEGORIES, FREE_CALCULATORS, PREMIUM_CALCULATORS, getCalculatorsByCategory } from '../../data/calculators';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const HERO_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/p7werf8j_Screenshot_20260324-013847.Gallery_1.png';
+const HERO_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/n2digsqy_Gemini_Generated_Image_2d80ko2d80ko2d80.png';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
