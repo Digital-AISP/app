@@ -8,6 +8,7 @@ import {
   TextInput,
   Platform,
   Dimensions,
+  ImageBackground,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,6 +16,8 @@ import { useRouter } from 'expo-router';
 import { useAppStore } from '../../store/appStore';
 import { CATEGORIES, FREE_CALCULATORS, PREMIUM_CALCULATORS, getCalculatorsByCategory } from '../../data/calculators';
 import { LinearGradient } from 'expo-linear-gradient';
+
+const HERO_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/p7werf8j_Screenshot_20260324-013847.Gallery_1.png';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
@@ -67,24 +70,25 @@ export default function HomeScreen() {
           style={styles.heroBanner}
           onPress={() => router.push('/browse')}
         >
-          <LinearGradient
-            colors={['#10B981', '#059669']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.heroGradient}
+          <ImageBackground
+            source={{ uri: HERO_IMAGE_URL }}
+            style={styles.heroImageBg}
+            imageStyle={styles.heroImageStyle}
+            resizeMode="cover"
           >
-            <View style={styles.heroContent}>
-              <Ionicons name="cash" size={40} color="#fff" />
-              <View style={styles.heroText}>
+            <View style={styles.heroOverlay}>
+              <View style={styles.heroTextContainer}>
                 <Text style={styles.heroTitle}>Make More Money</Text>
                 <Text style={styles.heroSubtitle}>12 calculators • Most used</Text>
               </View>
+              <View style={styles.heroButtonContainer}>
+                <TouchableOpacity style={styles.heroButton} onPress={() => router.push('/browse')}>
+                  <Text style={styles.heroButtonText}>Quick Actions</Text>
+                  <Ionicons name="arrow-forward" size={16} color="#1a472a" />
+                </TouchableOpacity>
+              </View>
             </View>
-            <TouchableOpacity style={styles.heroButton} onPress={() => router.push('/browse')}>
-              <Text style={styles.heroButtonText}>Quick Actions</Text>
-              <Ionicons name="arrow-forward" size={16} color="#059669" />
-            </TouchableOpacity>
-          </LinearGradient>
+          </ImageBackground>
         </TouchableOpacity>
 
         {/* Categories */}
@@ -265,42 +269,52 @@ const styles = StyleSheet.create({
     marginTop: 16,
     borderRadius: 16,
     overflow: 'hidden',
+    height: 180,
   },
-  heroGradient: {
+  heroImageBg: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'flex-end',
+  },
+  heroImageStyle: {
+    borderRadius: 16,
+  },
+  heroOverlay: {
     padding: 20,
+    paddingTop: 60,
+    flex: 1,
+    justifyContent: 'flex-end',
   },
-  heroContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  heroTextContainer: {
+    marginBottom: 12,
   },
-  heroText: {
-    marginLeft: 16,
+  heroButtonContainer: {
+    alignItems: 'flex-end',
   },
   heroTitle: {
-    fontSize: 22,
+    fontSize: 26,
     fontWeight: '700',
     color: '#fff',
   },
   heroSubtitle: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.8)',
+    fontSize: 15,
+    color: 'rgba(255,255,255,0.9)',
     marginTop: 4,
   },
   heroButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    alignSelf: 'flex-start',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 20,
-    marginTop: 16,
+    backgroundColor: '#F5E6B8',
+    alignSelf: 'flex-end',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 24,
   },
   heroButtonText: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '600',
-    color: '#059669',
-    marginRight: 4,
+    color: '#1a472a',
+    marginRight: 6,
   },
   section: {
     marginTop: 24,
