@@ -18,6 +18,7 @@ import { CATEGORIES, FREE_CALCULATORS, PREMIUM_CALCULATORS, getCalculatorsByCate
 import { LinearGradient } from 'expo-linear-gradient';
 
 const HERO_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/w0x4d9mr_Gemini_Generated_Image_2d80ko2d80ko2d80%20%281%29.png';
+const BODY_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/vqb9wzqc_Gemini_Generated_Image_jx1lbajx1lbajx1l%20%281%29.png';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
@@ -177,24 +178,28 @@ export default function HomeScreen() {
         {/* Life Tools */}
         <View style={styles.section}>
           <TouchableOpacity 
-            style={styles.categoryBanner}
+            style={styles.bodyBanner}
             onPress={() => router.push({ pathname: '/browse', params: { category: 'life' } })}
           >
-            <LinearGradient
-              colors={['#EC4899', '#F472B6']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.categoryBannerGradient}
+            <ImageBackground
+              source={{ uri: BODY_IMAGE_URL }}
+              style={styles.bodyImageBg}
+              imageStyle={styles.bodyImageStyle}
+              resizeMode="cover"
             >
-              <View>
-                <Text style={styles.categoryBannerTitle}>Transform Your Body</Text>
-                <Text style={styles.categoryBannerSubtitle}>Calorie, BMI & nutrition tools</Text>
+              <View style={styles.bodyOverlay}>
+                <View style={styles.bodyTextContainer}>
+                  <Text style={styles.bodyBannerTitle}>Transform Your Body</Text>
+                  <Text style={styles.bodyBannerSubtitle}>Calorie, BMI & nutrition tools</Text>
+                </View>
+                <View style={styles.bodyButtonContainer}>
+                  <TouchableOpacity style={styles.bodyButton} onPress={() => router.push({ pathname: '/browse', params: { category: 'life' } })}>
+                    <Text style={styles.bodyButtonText}>Start Now</Text>
+                    <Ionicons name="arrow-forward" size={16} color="#EC4899" />
+                  </TouchableOpacity>
+                </View>
               </View>
-              <View style={styles.categoryBannerButton}>
-                <Text style={styles.categoryBannerButtonText}>Start Now</Text>
-                <Ionicons name="arrow-forward" size={16} color="#EC4899" />
-              </View>
-            </LinearGradient>
+            </ImageBackground>
           </TouchableOpacity>
         </View>
 
@@ -450,6 +455,55 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     marginRight: 4,
+  },
+  bodyBanner: {
+    marginHorizontal: 16,
+    borderRadius: 16,
+    overflow: 'hidden',
+    height: 160,
+  },
+  bodyImageBg: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'flex-end',
+  },
+  bodyImageStyle: {
+    borderRadius: 16,
+  },
+  bodyOverlay: {
+    padding: 20,
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  bodyTextContainer: {
+    marginBottom: 12,
+  },
+  bodyButtonContainer: {
+    alignItems: 'flex-start',
+  },
+  bodyBannerTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#fff',
+  },
+  bodyBannerSubtitle: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 4,
+  },
+  bodyButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+  },
+  bodyButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#EC4899',
+    marginRight: 6,
   },
   premiumCard: {
     marginHorizontal: 16,

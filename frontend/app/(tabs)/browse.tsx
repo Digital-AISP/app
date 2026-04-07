@@ -245,17 +245,20 @@ const styles = StyleSheet.create({
   },
   categoriesContainer: {
     marginTop: 16,
-    maxHeight: 44,
+    height: 44,
+    minHeight: 44,
   },
   categoriesContent: {
     paddingHorizontal: 16,
+    alignItems: 'center',
   },
   categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#fff',
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    height: 36,
     borderRadius: 20,
     marginRight: 8,
     borderWidth: 1,
