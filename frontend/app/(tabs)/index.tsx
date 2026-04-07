@@ -19,6 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 const HERO_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/w0x4d9mr_Gemini_Generated_Image_2d80ko2d80ko2d80%20%281%29.png';
 const BODY_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/vqb9wzqc_Gemini_Generated_Image_jx1lbajx1lbajx1l%20%281%29.png';
+const TRAVEL_IMAGE_URL = 'https://customer-assets.emergentagent.com/job_calc-compare/artifacts/1qkcbkj4_Gemini_Generated_Image_rxbm4trxbm4trxbm.png';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48) / 2;
@@ -151,27 +152,31 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Money Tools */}
+        {/* Travel Tools */}
         <View style={styles.section}>
           <TouchableOpacity 
-            style={styles.categoryBanner}
-            onPress={() => router.push({ pathname: '/browse', params: { category: 'money' } })}
+            style={styles.travelBanner}
+            onPress={() => router.push({ pathname: '/browse', params: { category: 'travel' } })}
           >
-            <LinearGradient
-              colors={['#6366F1', '#8B5CF6']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.categoryBannerGradient}
+            <ImageBackground
+              source={{ uri: TRAVEL_IMAGE_URL }}
+              style={styles.travelImageBg}
+              imageStyle={styles.travelImageStyle}
+              resizeMode="cover"
             >
-              <View>
-                <Text style={styles.categoryBannerTitle}>Money Toolkit</Text>
-                <Text style={styles.categoryBannerSubtitle}>Finance, savings & investments</Text>
+              <View style={styles.travelOverlay}>
+                <View style={styles.travelTextContainer}>
+                  <Text style={styles.travelBannerTitle}>Travel Toolkit</Text>
+                  <Text style={styles.travelBannerSubtitle}>Currency, cost calculators</Text>
+                </View>
+                <View style={styles.travelButtonContainer}>
+                  <TouchableOpacity style={styles.travelButton} onPress={() => router.push({ pathname: '/browse', params: { category: 'travel' } })}>
+                    <Text style={styles.travelButtonText}>Start Now</Text>
+                    <Ionicons name="arrow-forward" size={16} color="#0891B2" />
+                  </TouchableOpacity>
+                </View>
               </View>
-              <View style={styles.categoryBannerButton}>
-                <Text style={styles.categoryBannerButtonText}>Start Now</Text>
-                <Ionicons name="arrow-forward" size={16} color="#6366F1" />
-              </View>
-            </LinearGradient>
+            </ImageBackground>
           </TouchableOpacity>
         </View>
 
@@ -503,6 +508,55 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#EC4899',
+    marginRight: 6,
+  },
+  travelBanner: {
+    marginHorizontal: 16,
+    borderRadius: 16,
+    overflow: 'hidden',
+    height: 160,
+  },
+  travelImageBg: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'flex-end',
+  },
+  travelImageStyle: {
+    borderRadius: 16,
+  },
+  travelOverlay: {
+    padding: 20,
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  travelTextContainer: {
+    marginBottom: 12,
+  },
+  travelButtonContainer: {
+    alignItems: 'flex-start',
+  },
+  travelBannerTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#fff',
+  },
+  travelBannerSubtitle: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 4,
+  },
+  travelButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+  },
+  travelButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#0891B2',
     marginRight: 6,
   },
   premiumCard: {
