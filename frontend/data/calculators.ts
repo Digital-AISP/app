@@ -48,6 +48,7 @@ export const CATEGORIES: Category[] = [
   { id: 'education', name: 'Education', icon: 'school', color: '#3B82F6', description: 'Learning & grades' },
   { id: 'travel', name: 'Travel', icon: 'airplane', color: '#14B8A6', description: 'Trips & planning' },
   { id: 'home', name: 'Home', icon: 'home', color: '#F97316', description: 'House & living' },
+  { id: 'business', name: 'Business', icon: 'store', color: '#d2bf15', description: 'Trade & Commerce' },
 ];
 
 // FREE TIER CALCULATORS (20)
@@ -741,6 +742,10 @@ export const PREMIUM_CALCULATORS: Calculator[] = [
   { id: 'flooring-calculator', name: 'Flooring Calculator', description: 'Calculate flooring needs', category: 'home', icon: 'grid', isPremium: true, inputs: [], results: [], calculate: () => ({}), explanation: () => '' },
   { id: 'btu-calculator', name: 'BTU Calculator', description: 'AC/heating needs', category: 'home', icon: 'snow', isPremium: true, inputs: [], results: [], calculate: () => ({}), explanation: () => '' },
   { id: 'moving-cost', name: 'Moving Cost', description: 'Estimate moving expenses', category: 'home', icon: 'cube', isPremium: true, inputs: [], results: [], calculate: () => ({}), explanation: () => '' },
+  
+  // Business - Premium
+  { id: 'hourly-rate-calculator', name: 'Hourly Rate Calculator', description: 'Billable rate', category: 'business', icon: 'hourglass', isPremium: true, inputs: [], results: [], calculate: () => ({}), explanation: () => '' },
+  { id: 'starting-costs-calculator', name: 'Starting Costs Calculator', description: 'Enough capital for new business', category: 'business', icon: 'cash', isPremium: true, inputs: [], results: [], calculate: () => ({}), explanation: () => '' },
 ];
 
 export const ALL_CALCULATORS = [...FREE_CALCULATORS, ...PREMIUM_CALCULATORS];

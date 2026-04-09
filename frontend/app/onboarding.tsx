@@ -23,6 +23,7 @@ const INTEREST_OPTIONS = [
   { id: 'daily', name: 'Everyday Decisions', icon: 'today', color: '#F59E0B', selected: false },
   { id: 'tech', name: 'Tech & Digital', icon: 'phone-portrait', color: '#8B5CF6', selected: false },
   { id: 'education', name: 'Education', icon: 'school', color: '#3B82F6', selected: false },
+  { id: 'business', name: 'Business', icon: 'necktie', color: '#d2bf15', selected: false },
 ];
 
 export default function OnboardingScreen() {
